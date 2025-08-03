@@ -1,0 +1,32 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Intern Dashboard</title>
+  <script>
+    async function loadDashboard() {
+      const res = await fetch("http://localhost:5000/dashboard-data");
+      const data = await res.json();
+      document.getElementById("name").innerText = data.name;
+      document.getElementById("referral").innerText = data.referralCode;
+      document.getElementById("donations").innerText = data.totalDonations;
+      document.getElementById("xp").innerText = data.xp;
+      document.getElementById("level").innerText = data.level;
+      document.getElementById("badges").innerHTML = data.badges.map(b => "<li>" + b + "</li>").join("");
+      document.getElementById("rewards").innerHTML = data.rewards.map(r => "<li>" + r + "</li>").join("");
+    }
+    window.onload = loadDashboard;
+  </script>
+</head>
+<body>
+  <h1>Welcome, <span id="name">...</span></h1>
+  <p>Referral Code: <span id="referral">...</span></p>
+  <p>Total Donations: ₹<span id="donations">...</span></p>
+  <p>XP: <span id="xp">...</span></p>
+  <p>Level: <span id="level">...</span></p>
+  <h3>Badges:</h3>
+  <ul id="badges"></ul>
+  <h3>Rewards:</h3>
+  <ul id="rewards"></ul>
+</body>
+</html>
